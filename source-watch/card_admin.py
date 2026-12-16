@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 WORKSPACE = Path(__file__).resolve().parent.parent
 ASSETS = WORKSPACE / "newsroom-public" / "card-editor"
 PASSWORD = WORKSPACE / "work" / ".card-admin-password"
+SERVICE_KEY = WORKSPACE / "work" / ".card-service-key"
 DATABASE = WORKSPACE / "work" / "card-admin.sqlite3"
 MEDIA = re.compile(r"/admin/media/((?:image|png)-[a-f0-9-]{36})")
 TYPES = {"image/png", "image/jpeg", "image/webp"}
@@ -45,7 +46,7 @@ def authorized(handler, secret):
     try:
         cookies.load(handler.headers.get("Cookie", ""))
         expiry, signature = cookies["sr_cards"].value.split(".", 1)
-        expected = hmac.new(secret, expiry.encode(), hashlib.sha256).hexdigest()
+        expected = hmac.new(secret, ("card-session-v2:" + expiry).encode(), hashlib.sha256).hexdigest()
         return int(expiry) > time.time() and hmac.compare_digest(expected, signature)
     except (KeyError, ValueError):
         return False
@@ -74,6 +75,7 @@ def handle(handler):
         send(handler, 503)
         return True
     secret = PASSWORD.read_bytes().strip()
+    signing_key = SERVICE_KEY.read_bytes().strip() if SERVICE_KEY.exists() else secret
     origin = handler.headers.get("Origin")
     if method != "GET" and (
         not origin or (
@@ -94,10 +96,10 @@ def handle(handler):
                 send(handler, 401, "비밀번호를 확인해 주세요.".encode())
             else:
                 expiry = str(int(time.time()) + 86400)
-                signature = hmac.new(secret, expiry.encode(), hashlib.sha256).hexdigest()
+                signature = hmac.new(signing_key, ("card-session-v2:" + expiry).encode(), hashlib.sha256).hexdigest()
                 send(handler, 303, Location="/admin",
                      Set_Cookie=f"sr_cards={expiry}.{signature}; {cookie}; Max-Age=86400")
-        elif not authorized(handler, secret):
+        elif not authorized(handler, signing_key):
             if path == "/admin":
                 send(handler, 303, Location="/admin/login")
             else:

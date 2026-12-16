@@ -141,7 +141,7 @@ def refresh(force=False):
     write_json(data_path, results)
     worker_marker = SITE.parent / "work" / ".semiradar-worker-active"
     if worker_marker.exists():
-        password = (worker_marker.parent / ".card-admin-password").read_text().strip()
+        password = (worker_marker.parent / ".card-service-key").read_text().strip()
         request = Request(
             "https://semiradar.gltr-ous.us/headlines.json",
             data=data_path.read_bytes(), method="PUT",

@@ -5,7 +5,7 @@ const encoder = new TextEncoder();
 
 async function sign(secret, value) {
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
-  return new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(value)))
+  return new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode('card-session-v2:' + value)))
     .reduce((hex, byte) => hex + byte.toString(16).padStart(2, '0'), '');
 }
 
@@ -18,7 +18,7 @@ function equal(a, b) {
 async function authorized(request, env) {
   const cookie = request.headers.get('Cookie')?.match(/(?:^|;\s*)sr_cards=([0-9]+)\.([a-f0-9]{64})(?:;|$)/);
   return cookie && Number(cookie[1]) > Date.now() / 1000 &&
-    equal(await sign(env.CARD_ADMIN_PASSWORD, cookie[1]), cookie[2]);
+    equal(await sign(env.CARD_SERVICE_KEY, cookie[1]), cookie[2]);
 }
 
 function response(body, status=200, headers={}) {
@@ -50,7 +50,7 @@ export default {
       }
       if (method === 'PUT') {
         const token = request.headers.get('Authorization') || '';
-        if (!env.CARD_ADMIN_PASSWORD || !equal(token, 'Bearer ' + env.CARD_ADMIN_PASSWORD)) return response(null, 401);
+        if (!env.CARD_SERVICE_KEY || !equal(token, 'Bearer ' + env.CARD_SERVICE_KEY)) return response(null, 401);
         const content = await request.text();
         if (content.length > 500000) return response(null, 413);
         let feed;
@@ -63,7 +63,7 @@ export default {
     }
     if (path === '/') return env.SITE.fetch(new Request(new URL('/index.html', url), request));
     if (path !== '/admin' && !path.startsWith('/admin/')) return env.SITE.fetch(request);
-    if (!env.CARD_ADMIN_PASSWORD) return response('관리자 설정을 확인해 주세요.', 503);
+    if (!env.CARD_ADMIN_PASSWORD || !env.CARD_SERVICE_KEY) return response('관리자 설정을 확인해 주세요.', 503);
     if (method !== 'GET' && request.headers.get('Origin') !== url.origin) return response(null, 403);
     const cookie = 'Path=/admin; HttpOnly; Secure; SameSite=Strict';
     if (path === '/admin/login') {
@@ -74,7 +74,7 @@ export default {
         return response('비밀번호가 맞지 않습니다. /admin/login에서 다시 시도하세요.', 401, {'Content-Type':'text/plain; charset=utf-8'});
       }
       const expires = String(Math.floor(Date.now() / 1000) + DAY);
-      return redirect('/admin', `sr_cards=${expires}.${await sign(env.CARD_ADMIN_PASSWORD, expires)}; ${cookie}; Max-Age=${DAY}`);
+      return redirect('/admin', `sr_cards=${expires}.${await sign(env.CARD_SERVICE_KEY, expires)}; ${cookie}; Max-Age=${DAY}`);
     }
     if (!await authorized(request, env)) return path === '/admin' ? redirect('/admin/login') : response(null, 401);
     if (path === '/admin' && method === 'GET') return adminAsset(env, url, '/card-editor/editor.html');
