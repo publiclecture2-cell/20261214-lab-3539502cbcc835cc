@@ -1,8 +1,8 @@
-const version = 'semi-radar-v3';
+const version = 'semi-radar-v4';
 const shell = ['/', '/index.html', '/images/cover-wafer.png',
   '/fonts/MaruBuri-Regular.woff2', '/fonts/MaruBuri-Bold.woff2'];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(shell)));
+  event.waitUntil(caches.open(version).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

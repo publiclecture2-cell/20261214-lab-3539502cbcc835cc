@@ -38,7 +38,7 @@ def send(handler, code=200, data=b"", content_type="text/plain; charset=utf-8", 
 def asset(handler, name):
     content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
     send(handler, data=(ASSETS / name).read_bytes(), content_type=content_type,
-         Content_Security_Policy="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
+         Content_Security_Policy="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self' https://moondo.ai https://*.moondo.ai; form-action 'self'")
 
 
 def authorized(handler, secret):
