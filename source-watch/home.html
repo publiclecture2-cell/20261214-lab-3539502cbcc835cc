@@ -92,6 +92,7 @@ function updateMonitorBadge(data) {
 }
 
 const activeDrafts = new Set();
+const monitorDrafts = new Map();
 async function writeMonitorArticle(item, button, output) {
   if (activeDrafts.has(item.url)) return;
   activeDrafts.add(item.url);
@@ -109,6 +110,7 @@ async function writeMonitorArticle(item, button, output) {
       const data = await result.json();
       const draft = data.drafts.find(entry => entry.url === item.url);
       if (draft) {
+        monitorDrafts.set(item.url, draft);
         output.replaceChildren(el('p', '제목', 'label'), el('h2', draft.title),
           el('p', '리드', 'label'), el('p', draft.paragraphs[0], 'lead'), el('p', '본문', 'label'));
         for (const line of draft.paragraphs.slice(1)) {
@@ -190,7 +192,11 @@ function monitorPanel(data) {
           void writeMonitorArticle(item, button, output);
         }
       });
-      links.append(' ', button);
+      const cardLink = cardNewsLink(() => monitorDrafts.get(url) || {
+        title: item.title, url, published: item.published_at || item.accepted_at,
+        publisher: item.query
+      }, '[카드뉴스 작성]');
+      links.append(' ', button, ' ', cardLink);
       row.append(output);
     }
     if (new URL(url).hostname === 'news.google.com') row.append(el('small', ' · 원문 연결 페이지'));
@@ -293,6 +299,7 @@ async function load() {
     if (!response.ok) throw new Error();
     return response.json();
   }));
+  for (const draft of drafts.drafts) monitorDrafts.set(draft.url, draft);
   const reports = drafts.drafts.filter(item => !item.practice && item.issuer === '삼성전자주식회사' &&
     item.url.startsWith('https://images.samsung.com/kdp/ir/business-report/'));
   const features = planning.articles;

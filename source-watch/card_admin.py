@@ -18,7 +18,7 @@ SERVICE_KEY = WORKSPACE / "work" / ".card-service-key"
 DATABASE = WORKSPACE / "work" / "card-admin.sqlite3"
 MEDIA = re.compile(r"/admin/media/((?:image|png)-[a-f0-9-]{36})")
 TYPES = {"image/png", "image/jpeg", "image/webp"}
-STATIC = {"style.css", "editor.js", "handoff.js", "starter.json", *(f"topic-{i}.jpg" for i in range(1, 5))}
+STATIC = {"style.css", "editor.js", "handoff.js", "login.js", "starter.json", *(f"topic-{i}.jpg" for i in range(1, 5))}
 MAX_MEDIA = 6 * 1024 * 1024
 
 
@@ -85,7 +85,7 @@ def handle(handler):
     ):
         send(handler, 403)
         return True
-    cookie = "Path=/admin; HttpOnly; Secure; SameSite=None"
+    cookie = "Path=/admin; HttpOnly; Secure; SameSite=None; Partitioned"
     try:
         if path == "/admin/login" and method == "GET":
             asset(handler, "login.html")
@@ -97,8 +97,11 @@ def handle(handler):
             else:
                 expiry = str(int(time.time()) + 86400)
                 signature = hmac.new(signing_key, ("card-session-v2:" + expiry).encode(), hashlib.sha256).hexdigest()
-                send(handler, 303, Location="/admin",
-                     Set_Cookie=f"sr_cards={expiry}.{signature}; {cookie}; Max-Age=86400")
+                signed = f"sr_cards={expiry}.{signature}; {cookie}; Max-Age=86400"
+                if handler.headers.get("Accept") == "application/json":
+                    send(handler, data=b'{"ok":true}', content_type="application/json", Set_Cookie=signed)
+                else:
+                    send(handler, 303, Location="/admin", Set_Cookie=signed)
         elif not authorized(handler, signing_key):
             if path == "/admin":
                 send(handler, 303, Location="/admin/login")

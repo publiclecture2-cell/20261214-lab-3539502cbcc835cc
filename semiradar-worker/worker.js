@@ -74,7 +74,11 @@ export default {
         return response('비밀번호가 맞지 않습니다. /admin/login에서 다시 시도하세요.', 401, {'Content-Type':'text/plain; charset=utf-8'});
       }
       const expires = String(Math.floor(Date.now() / 1000) + DAY);
-      return redirect('/admin', `sr_cards=${expires}.${await sign(env.CARD_SERVICE_KEY, expires)}; ${cookie}; Max-Age=${DAY}`);
+      const signed = `sr_cards=${expires}.${await sign(env.CARD_SERVICE_KEY, expires)}; ${cookie}; Max-Age=${DAY}`;
+      if (request.headers.get('Accept') === 'application/json') {
+        return response('{"ok":true}', 200, {'Content-Type':'application/json', 'Set-Cookie':signed});
+      }
+      return redirect('/admin', signed);
     }
     if (!await authorized(request, env)) return path === '/admin' ? redirect('/admin/login') : response(null, 401);
     if (path === '/admin' && method === 'GET') return adminAsset(env, url, '/card-editor/editor.html');
