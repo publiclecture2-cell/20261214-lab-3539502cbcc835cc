@@ -20,6 +20,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SEMI RADAR">
 <meta name="theme-color" content="#172521">
+<script src="/card-editor/handoff.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(error => console.warn(error));
@@ -114,6 +115,7 @@ function draw(name, group, muted) {
       write.addEventListener('click', () => openWriter(item));
       li.append(write);
     }
+    if (name === 'author') li.append(' ', cardNewsLink(item));
     li.append(meta);
     return li;
   });

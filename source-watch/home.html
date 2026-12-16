@@ -29,6 +29,7 @@ section.stories{border-top:3px solid var(--ink);margin-top:2rem;padding-top:.6re
 <nav aria-label="주 메뉴"><a href="/" aria-current="page">홈</a><a href="/?tab=semiconductor" id="monitor-tab">반도체 선행 취재 <span id="monitor-badge" class="monitor-badge" hidden></span></a><a href="/#features">기획</a><a href="/#reports">공시 읽기</a><a href="/newsroom">취재 뉴스룸 ↗</a><a href="/admin">관리자</a></nav></header>
 <main id="content"><p role="status">기사를 불러오는 중입니다.</p></main>
 <footer>SEMI RADAR · 취재 실습</footer>
+<script src="/card-editor/handoff.js"></script>
 <script>
 const content = document.getElementById('content');
 const cover = '/cover-wafer.png';
@@ -65,7 +66,7 @@ function list(title, id, stories) {
     const card = el('article', null, 'card');
     const heading = el('h3');
     heading.append(anchor(story.title, storyUrl(story)));
-    card.append(heading, el('p', story.subtitle));
+    card.append(heading, el('p', story.subtitle), cardNewsLink({...story, url:story.url || new URL(storyUrl(story), location.origin).href}));
     if (story.published) card.append(el('small', '자료 공개 ' + story.published));
     grid.append(card);
   }
@@ -90,6 +91,50 @@ function updateMonitorBadge(data) {
     ({red: ' · 빨간불', yellow: ' · 노란불', green: ' · 초록불'}[color] || '');
 }
 
+const activeDrafts = new Set();
+async function writeMonitorArticle(item, button, output) {
+  if (activeDrafts.has(item.url)) return;
+  activeDrafts.add(item.url);
+  button.disabled = true;
+  output.replaceChildren(el('p', '원문을 확인하고 기사 초안을 작성 중입니다.'));
+  try {
+    const queued = await fetch('/monitor-drafts.json', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({url: item.url})
+    });
+    if (!queued.ok) throw Error('기사 작성 요청을 접수하지 못했습니다.');
+    for (;;) {
+      const result = await fetch('/drafts.json');
+      if (!result.ok) throw Error('기사 작성 상태를 읽지 못했습니다.');
+      const data = await result.json();
+      const draft = data.drafts.find(entry => entry.url === item.url);
+      if (draft) {
+        output.replaceChildren(el('p', '제목', 'label'), el('h2', draft.title),
+          el('p', '리드', 'label'), el('p', draft.paragraphs[0], 'lead'), el('p', '본문', 'label'));
+        for (const line of draft.paragraphs.slice(1)) {
+          output.append(line.startsWith('## ') ? el('h3', line.slice(3)) : el('p', line));
+        }
+        output.append(el('small', draft.issuer + ' · ' + draft.published),
+          el('p'), anchor('원문 보기', draft.url, true), el('h3', '후속 취재 질문'));
+        const questions = el('ul');
+        for (const question of draft.questions) questions.append(el('li', question));
+        output.append(questions);
+        button.textContent = '작성한 기사 접기';
+        return;
+      }
+      const state = data.manual[item.url];
+      if (state && ['선정 제외', '처리 실패', '처리 중단'].includes(state.status)) {
+        throw Error(state.status + ' · ' + (state.detail || '원문을 다시 확인해 주세요.'));
+      }
+      await new Promise(resolve => setTimeout(resolve, 2200));
+    }
+  } catch (error) {
+    output.replaceChildren(el('p', error.message));
+  } finally {
+    activeDrafts.delete(item.url);
+    button.disabled = false;
+  }
+}
 function monitorPanel(data) {
   const section = el('section', null, 'monitor');
   section.id = 'monitor';
@@ -132,6 +177,22 @@ function monitorPanel(data) {
     const links = el('div');
     links.append(original);
     row.append(links);
+    if (item.source_kind === 'primary') {
+      const button = el('button', '[기사 작성]', 'read');
+      button.type = 'button';
+      const output = el('div');
+      output.setAttribute('aria-live', 'polite');
+      button.addEventListener('click', () => {
+        if (output.querySelector('.lead')) {
+          output.hidden = !output.hidden;
+          button.textContent = output.hidden ? '작성한 기사 보기' : '작성한 기사 접기';
+        } else {
+          void writeMonitorArticle(item, button, output);
+        }
+      });
+      links.append(' ', button);
+      row.append(output);
+    }
     if (new URL(url).hostname === 'news.google.com') row.append(el('small', ' · 원문 연결 페이지'));
     if (item.references?.length) appendSources(row, item.references);
     (item.source_kind === "primary" ? primary : references).append(row);
@@ -263,7 +324,7 @@ if (!new URLSearchParams(location.search).has('article')) {
       if (!response.ok) return;
       const data = await response.json();
       updateMonitorBadge(data);
-      if (!current || (current.dataset.checkedAt === data.checked_at &&
+      if (!current || activeDrafts.size || current.querySelector('.lead') || (current.dataset.checkedAt === data.checked_at &&
           current.dataset.alertsMuted === String(data.alerts_muted))) return;
       const replacement = monitorPanel(data);
       const open = [...current.querySelectorAll('details')].map(detail => detail.open);

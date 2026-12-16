@@ -1,4 +1,4 @@
-const version = 'semi-radar-v4';
+const version = 'semi-radar-v5';
 const shell = ['/', '/index.html', '/images/cover-wafer.png',
   '/fonts/MaruBuri-Regular.woff2', '/fonts/MaruBuri-Bold.woff2'];
 self.addEventListener('install', event => {

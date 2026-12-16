@@ -30,6 +30,25 @@ function newDeck() {
     background:'#142721',layers:[text('제목','제목을 입력하세요',80,140,920,86),text('본문','본문을 입력하세요',80,410,920,52)]
   }))};
 }
+function articleDeck(source) {
+  const project = newDeck();
+  project.title = source.title;
+  project.url = source.url;
+  const credit = [source.publisher, source.date].filter(Boolean).join(' · ');
+  project.cards[0].layers = [text('제목', source.title, 74, 140, 930, 80),
+    text('출처', credit, 74, 1150, 930, 38)];
+  ['핵심 내용', '배경과 맥락', '출처'].forEach((heading, index) => {
+    const paragraph = source.paragraphs[index];
+    project.cards[index+1].layers = [
+      text('제목', heading, 74, 108, 930, 77),
+      text('본문', paragraph ? paragraph.slice(0, 800) : index === 2 ?
+        [credit, source.url].filter(Boolean).join('\n') : '', 74, 298, 930, 53)
+    ];
+    if (index === 2 && paragraph) project.cards[3].layers.push(
+      text('출처', [credit, source.url].filter(Boolean).join('\n'), 74, 1135, 930, 25));
+  });
+  return project;
+}
 async function starterDeck() {
   const result = await fetch('/card-editor/starter.json');
   if (!result.ok) throw Error('카드 원본을 읽지 못했습니다.');
@@ -286,7 +305,17 @@ action('png',async() => {
   use(newDeck());
   try {
     const project=await (await api('deck')).json();
-    use(project || await starterDeck());
+    const source = JSON.parse(sessionStorage.getItem('semiradar-card-source') || 'null');
+    if (source) {
+      if (project) { use(project); remember(); }
+      use(articleDeck(source));
+      sessionStorage.removeItem('semiradar-card-source');
+      status(source.paragraphs.length ?
+        '기사에서 카드 초안 4장을 만들었습니다. 저장하면 기존 저장본을 갱신합니다.' :
+        '기사 제목과 원문을 가져왔습니다. 원문을 확인하고 2·3장에 핵심 내용과 배경을 입력하세요. 저장하면 기존 저장본을 갱신합니다.');
+    } else {
+      use(project || await starterDeck());
+    }
     await document.fonts.load('700 86px MaruBuri');
     await document.fonts.load('400 52px MaruBuri');
     void paint();

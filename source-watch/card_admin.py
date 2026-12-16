@@ -18,7 +18,7 @@ SERVICE_KEY = WORKSPACE / "work" / ".card-service-key"
 DATABASE = WORKSPACE / "work" / "card-admin.sqlite3"
 MEDIA = re.compile(r"/admin/media/((?:image|png)-[a-f0-9-]{36})")
 TYPES = {"image/png", "image/jpeg", "image/webp"}
-STATIC = {"style.css", "editor.js", "starter.json", *(f"topic-{i}.jpg" for i in range(1, 5))}
+STATIC = {"style.css", "editor.js", "handoff.js", "starter.json", *(f"topic-{i}.jpg" for i in range(1, 5))}
 MAX_MEDIA = 6 * 1024 * 1024
 
 
@@ -85,7 +85,7 @@ def handle(handler):
     ):
         send(handler, 403)
         return True
-    cookie = "Path=/admin; HttpOnly; Secure; SameSite=Strict"
+    cookie = "Path=/admin; HttpOnly; Secure; SameSite=None"
     try:
         if path == "/admin/login" and method == "GET":
             asset(handler, "login.html")
