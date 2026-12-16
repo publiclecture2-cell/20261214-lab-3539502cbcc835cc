@@ -1,0 +1,380 @@
+{
+  "author": {
+    "items": [
+      {
+        "url": "https://n.news.naver.com/article/016/0002730922",
+        "title": "40년 넘게 ‘반도체 검증’…AI·우주·방산 타고 ‘퀀텀점프’ [그회사 어때?-큐알티]",
+        "date": "2026-12-01",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002712359",
+        "title": "3년 연속 적자에도 증시 입성…중국 ‘반도체 굴기’의 자신감 [칩칩팹팹]",
+        "date": "2026-10-21",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002708819",
+        "title": "이재용, 홍라희 삼성전자 주식 2.6조 증여받는다…증여세만 1조 넘어",
+        "date": "2026-10-13",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002708795",
+        "title": "1조 적자 기업에도 문 열어준 中…美 보란 듯 레거시 파운드리 육성 자신감 [칩칩팹팹]",
+        "date": "2026-10-13",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002708742",
+        "title": "문혁수 LG이노텍 사장 “FC-BGA, 빅테크와 장기공급계약 계속…내년부터 좋아질 것”",
+        "date": "2026-10-13",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002708490",
+        "title": "삼성 ‘일상 동반자’ vs LG ‘산업 혁신’…가전 맞수, 국내 최대 전자·IT 전시회서 미래 AI 기술 경합",
+        "date": "2026-10-13",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002708017",
+        "title": "에버랜드, 퍼레이드·서커스·사파리…가을 ‘핫플’ 등극",
+        "date": "2026-10-12",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707956",
+        "title": "SSAFY 역대 최대 선발…AI 활용 강화로 전면 개편",
+        "date": "2026-10-12",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707857",
+        "title": "퍼레이드부터 서커스·사파리까지…에버랜드, 가을 맞아 다양한 공연·프로그램 선봬",
+        "date": "2026-10-12",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707625",
+        "title": "中도 도전한 ‘FMM 없는 OLED’…LGD가 해냈다",
+        "date": "2026-10-11",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707554",
+        "title": "대만 총통 “中 종속 용납 못 해”…중국 “대만 독립 본색 드러내”",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707553",
+        "title": "청주공항 제주항공 여객기서 휴대용 배터리에 불…승객 167명 전원 대피",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707548",
+        "title": "中 안방서 태극기만 남았다…한국 바둑, 란커배 4강 독식 ‘우승 확정’",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707547",
+        "title": "‘강제추행’ 유재환, 대법서 벌금 500만원 확정",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707544",
+        "title": "“개떼처럼 달려든 결과가 참 초라”…한동훈, 김민석·추미애에 역공",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707534",
+        "title": "“공격 멈춰라” 트럼프 요구에도 꿈쩍 않은 젤렌스키?…트럼프 결국 푸틴과 거래",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707532",
+        "title": "젤렌스키에 감사 서한 보낸 나경원…민주 “매국 행위” vs 羅 “친북 굴종”",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707530",
+        "title": "소아청소년병원 75% “의사 부족”…응급실 압수수색에 기피 심화 우려",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002707433",
+        "title": "40년 ‘반도체 검증’ 큐알티, AI·우주 타고 ‘퀀텀점프’ [그 회사 어때?]",
+        "date": "2026-10-10",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706945",
+        "title": "SK하이닉스 ‘AI 환경연구소’ 세운다",
+        "date": "2026-10-08",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706939",
+        "title": "리사 수 “아이 러브 삼성…아주 많은 분야 협력할 것”",
+        "date": "2026-10-08",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706850",
+        "title": "“아이 러브 삼성” 삼성전자·AMD, 피지컬 AI로 협력 확대하나",
+        "date": "2026-10-08",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706774",
+        "title": "SK하이닉스, ‘AI 환경연구소’ 세운다",
+        "date": "2026-10-08",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706633",
+        "title": "AMD 리사 수, 삼성·SK 반도체 수장 연쇄 회동…HBM 동맹 강화",
+        "date": "2026-10-07",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706615",
+        "title": "“메모리 소속 연봉 8000만원이면 성과급 7.5억원”…삼성전자, 반도체 부문 ‘역대최대’ 특별성과급 세부안 발표",
+        "date": "2026-10-07",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706369",
+        "title": "[단독] AMD·삼성, 7개월 만에 다시 만난다…HBM 넘어 파운드리 협력 주목",
+        "date": "2026-10-07",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002706070",
+        "title": "국회 나온 삼성 초기업노조 “파업 우려끼쳐 송구…호남 투자, 노사 협의해야”",
+        "date": "2026-10-06",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002705802",
+        "title": "LG전자, 5GW 북미 냉각 설루션 장기 계약",
+        "date": "2026-10-06",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002705722",
+        "title": "LG전자, 유럽 첫 상용 SDV에 차세대 콕핏 설루션 공급",
+        "date": "2026-10-06",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      },
+      {
+        "url": "https://n.news.naver.com/article/016/0002705718",
+        "title": "한·사우디, AI·항공우주·모빌리티 등 첨단산업 협력 확대",
+        "date": "2026-10-06",
+        "publisher": "헤럴드경제 · 박지영 기자",
+        "new": false
+      }
+    ],
+    "new_count": 0,
+    "checked_at": "2026-12-16T19:17:56.301879+09:00",
+    "error": null
+  },
+  "clipping": {
+    "items": [
+      {
+        "title": "이소영 중기장관 \"中企도 호남 반도체 산단 추진 준비 시작해야\" - 연합뉴스",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9UUFU0Tm9JdmlwYXp5ZHFtblczQlRyTUYxQWlxRW0tS2kzX2JBT1lGc3hMVzZncVh5Q1dqN0hBVXhCZU5HYWVQYzYwQlBPbGVVMjFoYzZ5dmpjTzjSAWBBVV95cUxPWUJreVBKbTN1UDJxT2Fxa3ZPTjdHX0NHX2s1YXkyTlhMMkVsV0xueTNPVUV0aE5TSUNFRW5oc0ZHLXFsRUI0V2VuTHlhR0JnSkYxVDdiNmY5aF8wMWtZa0w?oc=5",
+        "date": "2026-12-16T08:40:53+00:00",
+        "publisher": "연합뉴스",
+        "exclusive": false,
+        "new": true
+      },
+      {
+        "title": "\"범용 D램 가격, 2028년 12% 하락할 것\" - 한국경제",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1KM0J1OTRxMlVLX2ZCYkhSUFZHNVpHdUNXRmhYZUxBWmt6SV9mOWp4Y1dmUjFWekVCejdkdllRZ01vRGtoTGU4RGF5ajVGTzRBMXhPcDhkSERyZw?oc=5",
+        "date": "2026-12-16T08:35:48+00:00",
+        "publisher": "한국경제",
+        "exclusive": false,
+        "new": true
+      },
+      {
+        "title": "이틀간 ‘삼전닉스’ 2.5조 던진 외국인, 오히려 반도체 ETF는 샀다…왜? - 매일경제 마켓",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAwTVNMZjR0Y044Nm90VEp2QTNXcUNmWklGclU2NkF3a3B4UDlESEg1NmhwbXZjV0c2anU3YjhBODNLQ3Fhdmk5U3FtWmtWMTNFb1E?oc=5",
+        "date": "2026-12-16T08:03:59+00:00",
+        "publisher": "매일경제 마켓",
+        "exclusive": false,
+        "new": true
+      },
+      {
+        "title": "695조 '반도체' 매출 절반 휩쓴 '메모리'..삼전닉스 존재감 더 커졌다 - 머니투데이",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YMzBlak5JYzl5MTRFbnFVaktSYVdNcEZoMlZkMVFsdDJkdVRkckU1Z2pvdmpBaDkxZ1FpX1hTSHUzME45bTlQak1oeDVZMTg3MVh4VllKVTU0M0xiby0tWm82bHV5NWVFa2tpVtIBckFVX3lxTE1mRUhyY09VTnFqZU1neFhkQ0JQd2RHUlN3U3FKMExHUzh2UG1oNmYyQnFZX3pDZGtFYkEyQzlvLWFUYTJJYmNVdjk5YUtXM0xqTy1CaXZaLWNnVVlPRnRiYnlTdmxTWk9GUlZzZlJRR0x3UQ?oc=5",
+        "date": "2026-12-16T06:48:49+00:00",
+        "publisher": "머니투데이",
+        "exclusive": false,
+        "new": false
+      },
+      {
+        "title": "美, 中 반도체 기술 추격 ‘우회로’까지 막는다 - 조선일보",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPc2hJeHBmaFdnNlJHeFJFbUx2SVljbkR1ek9lZGFvc2xGeFFiRUtHeURpbUFfVUdiNkdja3J5d3I3NlVEakQwaHQxOXdaWm1hOEFPQkFnRE1ZSGVUNVdFRUlpaWVGX2NVVEtpUzRmSDFZS2dkN1RGcnhMZHZNdE5wN1NyZw?oc=5",
+        "date": "2026-12-16T06:42:00+00:00",
+        "publisher": "조선일보",
+        "exclusive": false,
+        "new": true
+      },
+      {
+        "title": "이노테크, 상장 1년 만에 80억 M&A…반도체 매출 비중 30% 눈앞 - 블로터",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5OS25sTmZaN3NoTF9oTnNVdkh4VWFyTFdiSXNNSHc1TVYzMDNsMXlPeFAxSFl2UVV5bGVseVpyWGRQNHg2NEF5ai1ndUMwU0VPY3lIbVNJS0VOZ29qSzBwRXZuZWozenE00gFsQVVfeXFMTVp3TjB2cUJwVjExelF3ek9acm14OFh3STFMQnVGSEd3QUJYSkdRZVFwQkRPZXRWOUY5MHRPdjdCQ1FHdGdwSDRDZTE0NG40d3Yzd1hRWjFtbFlVN2dySm9RcWN4U0VKVGRqcE5O?oc=5",
+        "date": "2026-12-16T06:18:31+00:00",
+        "publisher": "블로터",
+        "exclusive": false,
+        "new": true
+      },
+      {
+        "title": "“반도체만 믿고 가도 될까”…증권가가 추천하는 내년 투자 포트폴리오는? - 매일경제",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1COXJIdG82NVpIS0ZnRUZMY0pScXBVcWh5LXFkSVdwSkhZR2pzVU9hQl9ROGF4TUpWOGpKZC1ubk84OXFIWVJPcS1wQU81R043TWc?oc=5",
+        "date": "2026-12-16T04:32:50+00:00",
+        "publisher": "매일경제",
+        "exclusive": false,
+        "new": true
+      }
+    ],
+    "new_count": 6,
+    "checked_at": "2026-12-16T19:17:56.301879+09:00",
+    "error": null
+  },
+  "checked_at": "2026-12-16T19:31:26.578380+09:00",
+  "monitor": {
+    "items": [
+      {
+        "title": "TSMC SEC 6-K · 6-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm",
+        "priority": "관심",
+        "claim": "",
+        "date": "2026-12-10T20:25:40+09:00",
+        "publisher": "미국 SEC EDGAR",
+        "verification": "SEC 공식 접수 목록 · 본문 및 국내 보도 여부 확인 필요",
+        "new": false
+      },
+      {
+        "title": "NVIDIA SEC 10-Q · 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "priority": "관심",
+        "claim": "",
+        "date": "2026-12-10T06:41:29+09:00",
+        "publisher": "미국 SEC EDGAR",
+        "verification": "SEC 공식 접수 목록 · 본문 및 국내 보도 여부 확인 필요",
+        "new": false
+      },
+      {
+        "title": "NVIDIA SEC 8-K · 임원·이사회 인사 항목",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+        "priority": "관심",
+        "claim": "",
+        "date": "2026-12-10T06:39:34+09:00",
+        "publisher": "미국 SEC EDGAR",
+        "verification": "SEC 공식 접수 목록 · 본문 및 국내 보도 여부 확인 필요",
+        "new": false
+      },
+      {
+        "title": "Broadcom SEC 8-K · 실적 항목",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm",
+        "priority": "관심",
+        "claim": "",
+        "date": "2026-12-10T06:17:56+09:00",
+        "publisher": "미국 SEC EDGAR",
+        "verification": "SEC 공식 접수 목록 · 본문 및 국내 보도 여부 확인 필요",
+        "new": false
+      },
+      {
+        "title": "AMD SEC 8-K · 임원·이사회 인사 항목",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm",
+        "priority": "관심",
+        "claim": "",
+        "date": "2026-12-09T06:09:08+09:00",
+        "publisher": "미국 SEC EDGAR",
+        "verification": "SEC 공식 접수 목록 · 본문 및 국내 보도 여부 확인 필요",
+        "new": false
+      },
+      {
+        "title": "TSMC 2026년 11월 연결 매출 공식 발표",
+        "url": "https://pr.tsmc.com/english/news/3361",
+        "priority": "일반",
+        "claim": "TSMC는 11월 연결 매출을 약 5,619억1,000만 대만달러로 발표했습니다. 전년 동월 대비 63.5% 증가, 전월 대비 4.3% 감소입니다.",
+        "date": "",
+        "publisher": "",
+        "verification": "회사 발표 본문 확인 · 국내 보도 여부 미검증",
+        "new": false
+      },
+      {
+        "title": "The semiconductor industry crossed the $1 trillion threshold. Now, what comes next?\n \nThe SEMI Industry Strategy Symposium (ISS) 2027, will gather industry executives, technologists, analysts, and investors to chart the next chapter of semiconductor growth, from AI-driven demand https://t.co/CL7k3CQ8WH",
+        "url": "https://x.com/SEMIconex/status/2132593258081796182",
+        "priority": "일반",
+        "claim": "",
+        "date": "2026-12-15T06:47:09+09:00",
+        "publisher": "X @SEMIconex",
+        "verification": "공개 게시물 · 주장 검증 별도",
+        "new": false
+      },
+      {
+        "title": "In high-mix semiconductor fabs, improving cycle time isn't just about keeping equipment running. It's about making smarter scheduling decisions around the tools that constrain production.\n \nAs product complexity increases and wafer lots compete for limited equipment capacity, https://t.co/XAt3yLLLsD",
+        "url": "https://x.com/SEMIconex/status/2131457919476805812",
+        "priority": "일반",
+        "claim": "",
+        "date": "2026-12-12T03:35:43+09:00",
+        "publisher": "X @SEMIconex",
+        "verification": "공개 게시물 · 주장 검증 별도",
+        "new": false
+      },
+      {
+        "title": "Global semiconductor equipment sales are projected to reach a record $279 billion in 2028, marking five consecutive years of record industry sales.\n\nAccording to SEMI's latest Year-End Total Semiconductor Equipment Forecast, announced at SEMICON Japan 2026, worldwide https://t.co/ytToDsO3ps",
+        "url": "https://x.com/SEMIconex/status/2130701564033572996",
+        "priority": "일반",
+        "claim": "",
+        "date": "2026-12-10T01:30:14+09:00",
+        "publisher": "X @SEMIconex",
+        "verification": "공개 게시물 · 주장 검증 별도",
+        "new": false
+      }
+    ],
+    "checked_at": "2026-12-16T19:18:01.709836+09:00",
+    "new_count": 0,
+    "error": null
+  }
+}

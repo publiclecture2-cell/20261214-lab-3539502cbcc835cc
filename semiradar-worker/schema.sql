@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS card_deck (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  content TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public_feed (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  content TEXT NOT NULL
+);
